@@ -56,7 +56,6 @@ class LoginAcmeBankTest {
         assertTrue(msg.contains("Bienvenido, admin"), "Mensaje obtenido: " + msg);
     }
 
-
     @Test
     @Order(3)
     void escenario2_credencialesInvalidas() {
@@ -68,7 +67,6 @@ class LoginAcmeBankTest {
         assertTrue(msg.contains("Credenciales inválidas"), "Mensaje obtenido: " + msg);
     }
 
-
     @Test
     @Order(4)
     void escenario3_camposVacios() {
@@ -76,5 +74,10 @@ class LoginAcmeBankTest {
 
         String msg = driver.findElement(MENSAJE).getText();
         assertTrue(msg.contains("Todos los campos son obligatorios"), "Mensaje obtenido: " + msg);
+    }
+
+    @AfterAll
+    static void cerrarSesion() {
+        driver.quit();
     }
 }
