@@ -39,4 +39,15 @@ class LoginAcmeBankTest {
     void configuracionYNavegacion() {
         assertTrue(driver.getTitle().contains("ACME Bank"));
     }
+
+    @Test
+    @Order(2)
+    void escenario1_loginExitoso() {
+        driver.findElement(USUARIO).sendKeys("admin");
+        driver.findElement(PASSWORD).sendKeys("12345");
+        driver.findElement(BTN_LOGIN).click();
+
+        String msg = driver.findElement(MENSAJE).getText();
+        assertTrue(msg.contains("Bienvenido, admin"), "Mensaje obtenido: " + msg);
+    }
 }
