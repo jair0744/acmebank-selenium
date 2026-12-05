@@ -28,17 +28,20 @@ class LoginAcmeBankTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
+
     @BeforeEach
     void abrirPagina() {
         File html = new File("src/test/resources/login_acmebank.html");
         driver.get(html.toURI().toString());
     }
 
+
     @Test
     @Order(1)
     void configuracionYNavegacion() {
         assertTrue(driver.getTitle().contains("ACME Bank"));
     }
+
 
     @Test
     @Order(2)
@@ -49,5 +52,16 @@ class LoginAcmeBankTest {
 
         String msg = driver.findElement(MENSAJE).getText();
         assertTrue(msg.contains("Bienvenido, admin"), "Mensaje obtenido: " + msg);
+    }
+
+    @Test
+    @Order(3)
+    void escenario2_credencialesInvalidas() {
+        driver.findElement(USUARIO).sendKeys("usuarioMalo");
+        driver.findElement(PASSWORD).sendKeys("claveMala");
+        driver.findElement(BTN_LOGIN).click();
+
+        String msg = driver.findElement(MENSAJE).getText();
+        assertTrue(msg.contains("Credenciales inválidas"), "Mensaje obtenido: " + msg);
     }
 }
